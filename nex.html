@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaCall | Future Intelligence</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --secondary-text: #666666;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 40px;
+            position: fixed;
+            width: calc(100% - 80px);
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            opacity: 0.9;
+            transition: 0.3s;
+        }
+        .logo-container:hover { opacity: 1; }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Герой-секция */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            /* Исправленный фон: очень мягкий, почти незаметный градиент */
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000000 50%);
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin: 0;
+            background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* ИСПРАВЛЕНИЕ БУКВЫ G */
+            line-height: 1.2; 
+            padding-bottom: 10px; 
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-top: 10px;
+            margin-bottom: 50px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            max-width: 500px;
+        }
+
+        /* Кнопка */
+        .btn-main {
+            background: white;
+            color: black;
+            padding: 16px 42px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-main:hover {
+            background: #e5e5e5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Футер */
+        .footer-links {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .link {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+        .link:hover { color: white; }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            nav { padding: 20px; width: calc(100% - 40px); }
+            .footer-links { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+</script>
+    <nav>
+        <a href="#" class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 24 24">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <span class="logo-text">NexaCall</span>
+        </a>
+    </nav>
+
+    <section class="hero">
+        <h1>
+            The Next Level<br>
+            of Intelligence.
+        </h1>
+        
+        <p class="subtitle">
+            Autonomous Voice Agents. Beyond Human Capability.
+        </p>
+
+        <button class="btn-main" onclick="startDemo()">
+            Initiate Demo
+        </button>
+
+        <div class="footer-links">
+            <!-- Вставь свои ссылки сюда -->
+            <a href="https://t.me/ТВОЙ_НИК" target="_blank" class="link">Telegram</a>
+            <a href="mailto:contact@nexacall.com" class="link">Contact</a>
+        </div>
+    </section>
+
+    <script>
+    const webClient = new RetellWebClient();
+
+    // Слушаем события (чтобы понимать, когда звонок начался или закончился)
+    webClient.on("call_started", () => {
+        console.log("Call started");
+        document.querySelector('.btn-main').innerText = "Listening..."; // Меняем текст кнопки
+    });
+
+    webClient.on("call_ended", () => {
+        console.log("Call ended");
+        document.querySelector('.btn-main').innerText = "Initiate Demo"; // Возвращаем текст
+    });
+
+    async function startDemo() {
+        const btn = document.querySelector('.btn-main');
+        btn.innerText = "Connecting..."; // Показываем, что идет загрузка
+
+        try {
+            // 1. Стучимся на наш бэкенд за токеном
+            // Если ты тестируешь локально, путь может быть http://localhost:3000/api/create-web-call
+            // Если на Vercel - просто /api/create-web-call
+            const response = await fetch('/api/create-web-call', { method: 'POST' });
+            
+            if (!response.ok) throw new Error('Failed to get token');
+            
+            const data = await response.json();
+
+            // 2. Начинаем звонок с полученным токеном
+            await webClient.startCall({
+                accessToken: data.access_token,
+            });
+
+        } catch (error) {
+            console.error("Error:", error);
+            alert("System Error: Could not connect to AI Core.");
+            btn.innerText = "Initiate Demo";
+        }
+    }
+    </script>
+</body>
+</html>
+</html>
